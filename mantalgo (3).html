@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANTALGO — Talco Orgánico de Semilla de Mango</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE0;
+    --cream-dark: #EBE0C8;
+    --green-deep: #1E3A2F;
+    --green-mid: #2D5A42;
+    --green-light: #4A7C5F;
+    --green-pale: #8AAF94;
+    --gold: #B8923A;
+    --gold-light: #D4A84B;
+    --brown-warm: #7A5C3A;
+    --text-dark: #1A2820;
+    --text-mid: #3D5244;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--cream);
+    color: var(--text-dark);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(245,239,224,0.92);
+    backdrop-filter: blur(12px);
+    padding: 0.9rem 3rem;
+    box-shadow: 0 1px 0 rgba(30,58,47,0.1);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--green-deep);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--green-deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -80px;
+    width: 420px; height: 420px;
+    background: radial-gradient(ellipse at center, rgba(74,124,95,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: -40px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(ellipse at center, rgba(184,146,58,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); font-weight: 300; }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--green-pale);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+  .hero-desc {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: rgba(245,239,224,0.72);
+    max-width: 380px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--gold);
+    color: var(--green-deep);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 1.1rem 2.4rem;
+    transition: background 0.3s, transform 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.85s forwards;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+  .hero-right {
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 3rem;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 70% 30%, rgba(138,175,148,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(184,146,58,0.12) 0%, transparent 60%);
+  }
+  .product-visual { position: relative; text-align: center; opacity: 0; animation: scaleIn 1s 0.5s forwards; }
+  .product-circle {
+    width: min(400px, 90%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--cream) 0%, #E8DDCA 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 30px 80px rgba(30,58,47,0.18), 0 8px 25px rgba(30,58,47,0.1), inset 0 -4px 20px rgba(184,146,58,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-circle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(184,146,58,0.2);
+  }
+  .product-inner-text { text-align: center; padding: 2rem; position: relative; z-index: 1; }
+  .product-inner-text .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--green-deep);
+    text-transform: uppercase;
+    display: block;
+  }
+  .product-inner-text .divider-line { width: 60px; height: 1px; background: var(--gold); margin: 0.6rem auto; }
+  .product-inner-text .product-name-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--green-deep);
+    line-height: 1;
+    display: block;
+  }
+  .product-inner-text .product-name-script {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--green-mid);
+    line-height: 1.1;
+    display: block;
+  }
+  .product-inner-text .tagline {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1rem;
+    display: block;
+  }
+  .badges-float {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .badge {
+    width: 75px; height: 75px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid rgba(30,58,47,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-shadow: 0 4px 15px rgba(30,58,47,0.1);
+    text-align: center;
+    padding: 8px;
+    animation: floatBadge 3s ease-in-out infinite;
+  }
+  .badge:nth-child(2) { animation-delay: 0.5s; }
+  .badge:nth-child(3) { animation-delay: 1s; }
+  .badge .badge-icon { font-size: 1.1rem; }
+  .badge .badge-text { font-size: 0.42rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-mid); font-weight: 400; line-height: 1.3; }
+  section { padding: 7rem 5rem; }
+  .section-eyebrow { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 300; line-height: 1.15; color: var(--green-deep); margin-bottom: 1.5rem; }
+  .section-title em { font-style: italic; }
+  .section-body { font-size: 0.88rem; line-height: 2; color: var(--text-mid); max-width: 600px; }
+  .benefits { background: var(--green-deep); position: relative; overflow: hidden; }
+  .benefits::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(74,124,95,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .benefits .section-title { color: var(--cream); }
+  .benefits .section-body { color: rgba(245,239,224,0.65); }
+  .benefits .section-eyebrow { color: var(--gold-light); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem; }
+  .benefit-card {
+    background: rgba(255,255,255,0.04);
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(138,175,148,0.15);
+    transition: background 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .benefit-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-4px); }
+  .benefit-card:hover::after { transform: scaleX(1); }
+  .benefit-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+  .benefit-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--cream); margin-bottom: 0.8rem; }
+  .benefit-text { font-size: 0.8rem; line-height: 1.9; color: rgba(245,239,224,0.6); }
+  .ingredients {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    padding: 7rem 5rem;
+  }
+  .ingredient-list { margin-top: 2.5rem; }
+  .ingredient-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(30,58,47,0.1);
+    transition: all 0.3s;
+  }
+  .ingredient-item:first-child { border-top: 1px solid rgba(30,58,47,0.1); }
+  .ingredient-item:hover { padding-left: 0.5rem; }
+  .ingredient-percent { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--gold); line-height: 1; min-width: 70px; text-align: right; }
+  .ingredient-percent span { font-size: 0.9rem; vertical-align: super; }
+  .ingredient-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; color: var(--green-deep); margin-bottom: 0.3rem; }
+  .ingredient-desc { font-size: 0.78rem; color: var(--text-mid); line-height: 1.7; }
+  .ingredient-visual { position: relative; }
+  .big-percent-bg {
+    position: absolute;
+    top: -30px; right: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16rem;
+    font-weight: 300;
+    color: rgba(30,58,47,0.05);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .cert-badges { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; }
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid rgba(30,58,47,0.2);
+    border-radius: 100px;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+  }
+  .cert-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-light); }
+  .how-to { background: var(--cream-dark); text-align: center; padding: 7rem 5rem; }
+  .steps-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 4rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .step { flex: 1; padding: 2rem 1.5rem; position: relative; transition: transform 0.3s; }
+  .step:hover { transform: translateY(-6px); }
+  .step::after {
+    content: '';
+    position: absolute;
+    top: 3.1rem; right: -50%;
+    width: 100%;
+    height: 1px;
+    background: rgba(184,146,58,0.3);
+    z-index: 0;
+  }
+  .step:last-child::after { display: none; }
+  .step-num {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: var(--green-deep);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(30,58,47,0.2);
+  }
+  .step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--green-deep); margin-bottom: 0.6rem; }
+  .step-text { font-size: 0.78rem; line-height: 1.8; color: var(--text-mid); }
+  .sustainability { display: grid; grid-template-columns: 1fr 1fr; min-height: 500px; }
+  .sustain-left { background: var(--green-mid); padding: 6rem 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .sustain-left .section-title { color: var(--cream); }
+  .sustain-left .section-body { color: rgba(245,239,224,0.7); }
+  .sustain-left .section-eyebrow { color: var(--gold-light); }
+  .sustain-right { background: var(--green-light); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; gap: 2rem; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 300; color: var(--cream); line-height: 1; display: block; }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,239,224,0.7); margin-top: 0.3rem; }
+  .stat-divider { height: 1px; background: rgba(245,239,224,0.2); }
+  .precautions { background: var(--cream); padding: 5rem; display: flex; gap: 6rem; align-items: flex-start; }
+  .precautions-title { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--green-deep); min-width: 240px; }
+  .precautions-title em { display: block; font-style: italic; color: var(--gold); }
+  .precaution-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; flex: 1; }
+  .precaution-list li { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.82rem; line-height: 1.7; color: var(--text-mid); }
+  .precaution-list li::before { content: '—'; color: var(--gold); flex-shrink: 0; margin-top: 0.1rem; }
+  footer { background: var(--green-deep); color: rgba(245,239,224,0.6); padding: 4rem 5rem 3rem; display: grid; grid-template-columns: 1fr auto 1fr; gap: 3rem; align-items: start; }
+  .footer-brand .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; letter-spacing: 0.2em; color: var(--cream); text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+  .footer-brand .brand-sub { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); }
+  .footer-brand p { margin-top: 1.2rem; font-size: 0.78rem; line-height: 1.8; max-width: 280px; }
+  .footer-center { text-align: center; }
+  .footer-seal { width: 80px; height: 80px; border-radius: 50%; border: 1px solid rgba(184,146,58,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto; gap: 2px; }
+  .footer-seal span { font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); }
+  .footer-seal .seal-icon { font-size: 1.5rem; }
+  .footer-right { text-align: right; }
+  .footer-right p { font-size: 0.75rem; line-height: 1.9; }
+  .footer-right strong { color: var(--cream); font-weight: 400; display: block; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.5rem; margin-top: 1.2rem; }
+  .footer-bottom { background: rgba(0,0,0,0.3); text-align: center; padding: 1.2rem 5rem; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,239,224,0.35); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scaleIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+  @keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 2.5rem 5rem; }
+    section { padding: 5rem 2.5rem; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .ingredients { grid-template-columns: 1fr; padding: 5rem 2.5rem; gap: 3rem; }
+    .ingredient-visual { display: none; }
+    .steps-row { flex-direction: column; align-items: center; }
+    .step::after { display: none; }
+    .sustainability { grid-template-columns: 1fr; }
+    .sustain-left, .sustain-right { padding: 4rem 2.5rem; }
+    .precautions { flex-direction: column; padding: 4rem 2.5rem; gap: 2rem; }
+    .precaution-list { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; text-align: center; padding: 4rem 2.5rem 2rem; }
+    .footer-right { text-align: center; }
+    .footer-brand p, .footer-brand { display: flex; flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV — Barra de navegación
+     ============================================================ -->
+<nav id="navbar">
+  <!-- EDITAR: Nombre del producto en la barra de navegación -->
+  <div class="nav-logo">Mantalgo</div>
+  <ul class="nav-links">
+    <!-- EDITAR: Nombres de los enlaces del menú -->
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#ingredientes">Ingredientes</a></li>
+    <li><a href="#uso">Modo de Uso</a></li>
+    <li><a href="#sostenibilidad">Sostenibilidad</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     HERO — Sección principal (portada)
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-left">
+
+    <!-- EDITAR: Etiqueta pequeña de la parte superior del hero -->
+    <span class="hero-tag">Innovación Natural · Universidad Nacional de Colombia Sede Manizales</span>
+
+    <!-- EDITAR: Título principal (la parte en <em> aparece en dorado e itálica) -->
+    <h1 class="hero-title">
+      Talco<br><em>Orgánico</em><br>de Semilla de<br><em>Mango</em>
+    </h1>
+
+    <!-- EDITAR: Descripción corta del producto en el hero -->
+    <p class="hero-desc">
+      Formulado a partir de almidón extraído de semilla de mango inmaduro (<em>Mangifera indica</em> L.), combinado con activos de origen natural para el cuidado dermatológico de la piel sensible a la humedad.
+    </p>
+
+    <!-- EDITAR: Texto del botón principal -->
+    <a href="#ingredientes" class="hero-cta">
+      Descubrir el producto
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+        <path d="M0 6H14M9 1L14 6L9 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="product-visual">
+      <div class="badges-float">
+        <!-- EDITAR: Insignias flotantes (ícono emoji + texto corto) -->
+        <div class="badge">
+          <span class="badge-icon">💧</span>
+          <span class="badge-text">Absorbe la humedad</span>
+        </div>
+        <div class="badge">
+          <span class="badge-icon">🛡️</span>
+          <span class="badge-text">Activo antibacterial</span>
+        </div>
+        <div class="badge">
+          <span class="badge-icon">🌿</span>
+          <span class="badge-text">Sin talco mineral</span>
+        </div>
+      </div>
+
+      <div class="product-circle">
+        <div class="product-inner-text">
+          <!-- EDITAR: Textos dentro del círculo del producto -->
+          <span class="brand">MANTALGO</span>
+          <div class="divider-line"></div>
+          <span class="product-name-big">Talco<br>Orgánico</span>
+          <span class="product-name-script">de Mango</span>
+          <span class="tagline">Suave · Eficaz · Refrescante</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BENEFICIOS
+     ============================================================ -->
+<section class="benefits" id="beneficios">
+  <div class="reveal">
+    <!-- EDITAR: Etiqueta pequeña de la sección -->
+    <span class="section-eyebrow">¿Por qué Mantalgo?</span>
+    <!-- EDITAR: Título de la sección (la parte en <em> va en itálica) -->
+    <h2 class="section-title">Cuidado natural<br><em>para tu piel</em></h2>
+    <!-- EDITAR: Párrafo introductorio de beneficios -->
+    <p class="section-body">Como estudiantes de primer semestre de Ingeniería Química de la Universidad Nacional de Colombia Sede Manizales, nos encontramos con una realidad cercana: en climas tropicales como el del Eje Cafetero, las afecciones de piel asociadas a la humedad —como la hiperhidrosis, el intertrigo y la miliaria— son cotidianas y tienen soluciones limitadas. Al mismo tiempo, los talcos convencionales de silicato de magnesio enfrentan cuestionamientos de salud a nivel internacional, y los residuos de mango de la agroindustria regional se desaprovechan. Eso nos inspiró a preguntarnos: ¿y si el mismo mango que se bota puede cuidar tu piel?
+    <br><br>
+    Desarrollado para el manejo de afecciones asociadas a la humedad excesiva, en regiones de clima tropical y subtropical como el Eje Cafetero colombiano.</p>
+  </div>
+
+  <div class="benefits-grid reveal">
+
+    <!-- EDITAR: Tarjeta de beneficio 1 -->
+    <div class="benefit-card">
+      <span class="benefit-icon">💧</span>  <!-- EDITAR: emoji del ícono -->
+      <h3 class="benefit-title">Absorción de Humedad</h3>
+      <p class="benefit-text">El almidón de mango presenta un índice de absorción de agua del 71,9%, controlando eficazmente la sudoración excesiva e hiperhidrosis en zonas de pliegue y fricción corporal.</p>
+    </div>
+
+    <!-- EDITAR: Tarjeta de beneficio 2 -->
+    <div class="benefit-card">
+      <span class="benefit-icon">🔬</span>
+      <h3 class="benefit-title">Activo Antibacterial</h3>
+      <p class="benefit-text">El óxido de zinc inhibe el crecimiento de bacterias y hongos responsables de la bromhidrosis y candidiasis cutánea, con acción antiinflamatoria y cicatrizante comprobada.</p>
+    </div>
+
+    <!-- EDITAR: Tarjeta de beneficio 3 -->
+    <div class="benefit-card">
+      <span class="benefit-icon">🌿</span>
+      <h3 class="benefit-title">Antiséptico Natural</h3>
+      <p class="benefit-text">El aceite esencial de Eucalyptus globulus aporta propiedades antisépticas y antiinflamatorias a través del 1,8-cineol, brindando una sensación fresca y refrescante duradera.</p>
+    </div>
+
+    <!-- EDITAR: Tarjeta de beneficio 4 -->
+    <div class="benefit-card">
+      <span class="benefit-icon">☀️</span>
+      <h3 class="benefit-title">Protección Cutánea</h3>
+      <p class="benefit-text">Forma una capa protectora sobre la piel que mantiene la barrera cutánea íntegra, especialmente indicada para el manejo del intertrigo y miliaria en clima húmedo.</p>
+    </div>
+
+    <!-- EDITAR: Tarjeta de beneficio 5 -->
+    <div class="benefit-card">
+      <span class="benefit-icon">✨</span>
+      <h3 class="benefit-title">Textura Sedosa</h3>
+      <p class="benefit-text">El carbonato de magnesio actúa como antiaglomerante y regulador de textura, garantizando un polvo fino, homogéneo y de fácil aplicación con efecto matificante inmediato.</p>
+    </div>
+
+    <!-- EDITAR: Tarjeta de beneficio 6 -->
+    <div class="benefit-card">
+      <span class="benefit-icon">🌱</span>
+      <h3 class="benefit-title">100% Origen Vegetal</h3>
+      <p class="benefit-text">Formulado sin silicato de magnesio (talco mineral convencional), reemplazado por ingredientes de origen vegetal con mejor perfil de seguridad dermatológica documentada.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     INGREDIENTES
+     ============================================================ -->
+<section class="ingredients" id="ingredientes">
+  <div>
+    <!-- EDITAR: Etiqueta y título de la sección de ingredientes -->
+    <span class="section-eyebrow">Formulación</span>
+    <h2 class="section-title reveal">Ingredientes<br><em>de origen natural</em></h2>
+    <p class="section-body reveal">Cada componente fue seleccionado con rigor técnico para maximizar la función absorbente, antimicrobiana y protectora del producto.</p>
+
+    <div class="ingredient-list reveal">
+
+      <!-- EDITAR: Ingrediente 1 — porcentaje, nombre y descripción -->
+      <div class="ingredient-item">
+        <div class="ingredient-percent">70<span>%</span></div>
+        <div class="ingredient-info">
+          <div class="ingredient-name">Almidón de Semilla de Mango</div>
+          <div class="ingredient-desc">Base estructural higroscópica extraída de <em>Mangifera indica</em> L. Con 68–86% de amilopectina; absorbe y retiene humedad de manera eficiente.</div>
+        </div>
+      </div>
+
+      <!-- EDITAR: Ingrediente 2 -->
+      <div class="ingredient-item">
+        <div class="ingredient-percent">19<span>%</span></div>
+        <div class="ingredient-info">
+          <div class="ingredient-name">Carbonato de Magnesio (MgCO₃)</div>
+          <div class="ingredient-desc">Absorbente secundario y antiaglomerante cosmético. Mejora la fluidez, homogeneidad y efecto matificante del polvo final.</div>
+        </div>
+      </div>
+
+      <!-- EDITAR: Ingrediente 3 -->
+      <div class="ingredient-item">
+        <div class="ingredient-percent">10<span>%</span></div>
+        <div class="ingredient-info">
+          <div class="ingredient-name">Óxido de Zinc (ZnO)</div>
+          <div class="ingredient-desc">Agente antimicrobiano, astringente y protector de la barrera cutánea. Grado farmacéutico con efecto calmante y cicatrizante.</div>
+        </div>
+      </div>
+
+      <!-- EDITAR: Ingrediente 4 -->
+      <div class="ingredient-item">
+        <div class="ingredient-percent">1<span>%</span></div>
+        <div class="ingredient-info">
+          <div class="ingredient-name">Aceite Esencial de Eucalipto</div>
+          <div class="ingredient-desc"><em>Eucalyptus globulus</em>. Incorporado por absorción en fase vapor durante 72h. Aporta frescura, acción antiséptica y aroma natural.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EDITAR: Etiquetas de certificación (agrega o quita <div class="cert-badge"> según necesites) -->
+    <div class="cert-badges reveal">
+      <div class="cert-badge"><span class="dot"></span>Eco Friendly</div>
+      <div class="cert-badge"><span class="dot"></span>Biodegradable</div>
+      <div class="cert-badge"><span class="dot"></span>Origen Natural</div>
+      <div class="cert-badge"><span class="dot"></span>Sin talco mineral</div>
+    </div>
+  </div>
+
+  <div class="ingredient-visual reveal">
+    <div class="big-percent-bg">70</div>
+    <svg viewBox="0 0 380 480" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px">
+      <circle cx="190" cy="240" r="160" fill="rgba(30,58,47,0.04)" stroke="rgba(30,58,47,0.08)" stroke-width="1"/>
+      <circle cx="190" cy="240" r="120" fill="rgba(30,58,47,0.04)" stroke="rgba(184,146,58,0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+      <path d="M190 80 Q230 140 200 200 Q170 140 190 80Z" fill="rgba(74,124,95,0.25)"/>
+      <path d="M190 80 Q150 140 180 200 Q210 140 190 80Z" fill="rgba(74,124,95,0.15)"/>
+      <path d="M190 200 L190 340" stroke="rgba(30,58,47,0.3)" stroke-width="1.5"/>
+      <path d="M100 160 Q160 180 170 230 Q120 200 100 160Z" fill="rgba(74,124,95,0.2)"/>
+      <path d="M280 160 Q220 180 210 230 Q260 200 280 160Z" fill="rgba(74,124,95,0.2)"/>
+      <ellipse cx="190" cy="260" rx="55" ry="68" fill="rgba(184,146,58,0.15)" stroke="rgba(184,146,58,0.3)" stroke-width="1"/>
+      <ellipse cx="200" cy="245" rx="30" ry="40" fill="rgba(212,168,75,0.2)"/>
+      <ellipse cx="190" cy="360" rx="40" ry="25" fill="rgba(122,92,58,0.2)" stroke="rgba(122,92,58,0.3)" stroke-width="1"/>
+      <rect x="110" y="415" width="160" height="45" rx="22" fill="rgba(30,58,47,0.06)" stroke="rgba(30,58,47,0.12)" stroke-width="1"/>
+      <!-- EDITAR: Texto dentro de la ilustración botánica -->
+      <text x="190" y="436" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" letter-spacing="3" fill="rgba(30,58,47,0.5)">FORMULACIÓN</text>
+      <text x="190" y="450" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" fill="rgba(30,58,47,0.7)">Mangifera indica L.</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     MODO DE USO
+     ============================================================ -->
+<section class="how-to" id="uso">
+  <!-- EDITAR: Etiqueta, título y descripción de la sección -->
+  <span class="section-eyebrow reveal">Instrucciones</span>
+  <h2 class="section-title reveal">Modo de <em>Uso</em></h2>
+  <p class="section-body reveal" style="margin: 0 auto;">Aplica sobre la piel limpia y seca, en todo el cuerpo. Ideal para uso diario en zonas de pliegue, fricción y sudoración intensa.</p>
+
+  <div class="steps-row reveal">
+
+    <!-- EDITAR: Paso 1 — título y descripción -->
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4 class="step-title">Limpia y Seca</h4>
+      <p class="step-text">Lava y seca completamente la zona a tratar. La piel debe estar libre de humedad para mayor eficacia.</p>
+    </div>
+
+    <!-- EDITAR: Paso 2 -->
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4 class="step-title">Aplica el Talco</h4>
+      <p class="step-text">Distribuye una cantidad moderada sobre la zona deseada. Cubre uniformemente con un masaje suave.</p>
+    </div>
+
+    <!-- EDITAR: Paso 3 -->
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4 class="step-title">Disfruta</h4>
+      <p class="step-text">Siente la frescura y protección inmediata del aceite de eucalipto. Repite a diario según necesidad.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- NOTA DE USO RECOMENDADO -->
+<section style="background: var(--green-deep); padding: 4rem 5rem;">
+  <div class="reveal" style="max-width: 780px; margin: 0 auto; text-align: center;">
+    <span class="section-eyebrow" style="color: var(--gold-light);">¿Para quién es Mantalgo?</span>
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:300; color:var(--cream); margin-bottom:2rem; line-height:1.2;">Formulado para quienes más <em style="font-style:italic; color:var(--gold-light);">lo necesitan</em></h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin-top:1rem;">
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(138,175,148,0.2); border-radius:4px; padding:1.8rem 1.4rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">👶</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--cream); margin-bottom:0.5rem;">Bebés con condiciones cutáneas</p>
+        <p style="font-size:0.75rem; line-height:1.8; color:rgba(245,239,224,0.6);">Indicado para el manejo del intertrigo, miliaria y dermatitis del pañal, gracias a su formulación 100% natural, libre de talco mineral.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(138,175,148,0.2); border-radius:4px; padding:1.8rem 1.4rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">🧓</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--cream); margin-bottom:0.5rem;">Adultos mayores</p>
+        <p style="font-size:0.75rem; line-height:1.8; color:rgba(245,239,224,0.6);">Su textura sedosa y suave acción protectora lo hacen ideal para pieles maduras y sensibles que requieren alivio en zonas de pliegue y roce.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(138,175,148,0.2); border-radius:4px; padding:1.8rem 1.4rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">🏃</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--cream); margin-bottom:0.5rem;">Deportistas</p>
+        <p style="font-size:0.75rem; line-height:1.8; color:rgba(245,239,224,0.6);">Especialmente recomendado en zonas con lesiones cutáneas sometidas a sudoración constante, favoreciendo la regeneración y el confort durante la actividad física.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(138,175,148,0.2); border-radius:4px; padding:1.8rem 1.4rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">🌿</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--cream); margin-bottom:0.5rem;">Uso cotidiano</p>
+        <p style="font-size:0.75rem; line-height:1.8; color:rgba(245,239,224,0.6);">Para cualquier persona que busque un cuidado diario refrescante, absorbente y de origen natural, especialmente en climas cálidos y húmedos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+     ============================================================ -->
+<section class="sustainability" id="sostenibilidad">
+  <div class="sustain-left">
+    <!-- EDITAR: Título y texto de la sección de sostenibilidad -->
+    <span class="section-eyebrow reveal">Compromiso Ambiental</span>
+    <h2 class="section-title reveal">Aprovechamiento<br><em>integral del mango</em></h2>
+    <p class="section-body reveal">
+      La materia prima proviene de residuos agroindustriales de vendedores informales de Manizales, Caldas. La semilla de mango representa entre el 20% y el 60% del peso del fruto, generando anualmente entre 123.000 y 210.000 toneladas métricas de residuos que actualmente tienen aprovechamiento limitado.
+      <br><br>
+      Las cubiertas fibrosas generadas durante la extracción del almidón tienen composición celulósica idónea como materia prima para papel biodegradable — un modelo de cero residuos sin valor.
+    </p>
+  </div>
+  <div class="sustain-right">
+    <!-- EDITAR: Estadísticas (número + etiqueta descriptiva) -->
+    <div class="stat-item reveal">
+      <span class="stat-num">3,44%</span>
+      <span class="stat-label">Rendimiento de extracción del almidón a escala piloto</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal">
+      <span class="stat-num">49,1%</span>
+      <span class="stat-label">Aprovechamiento de la semilla como cotiledón útil</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal">
+      <span class="stat-num">+210k</span>
+      <span class="stat-label">Toneladas métricas anuales de residuos de mango en Colombia</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAPEL ORGÁNICO — ECONOMÍA CIRCULAR -->
+<section style="background: var(--cream-dark); padding: 5rem; text-align:center;">
+  <div class="reveal" style="max-width:700px; margin:0 auto;">
+    <span class="section-eyebrow">Economía Circular</span>
+    <h2 class="section-title" style="margin-bottom:1.2rem;">Del talco al <em>papel orgánico</em></h2>
+    <p class="section-body" style="margin:0 auto 2.5rem;">Los residuos fibrosos generados durante la extracción del almidón para MANTALGO no se descartan: con ellos elaboramos papel orgánico biodegradable. Un mismo mango origina nuestro talco y nuestro papel — un ciclo completo donde cada residuo recupera su valor.</p>
+    <div style="display:flex; justify-content:center; align-items:center; gap:2rem; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:2.5rem;">🥭</div>
+        <p style="font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-mid); margin-top:0.4rem;">Semilla de mango</p>
+      </div>
+      <div style="color:var(--gold); font-size:1.5rem;">→</div>
+      <div style="text-align:center;">
+        <div style="font-size:2.5rem;">🧴</div>
+        <p style="font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-mid); margin-top:0.4rem;">Talco orgánico</p>
+      </div>
+      <div style="color:var(--gold); font-size:1.5rem;">+</div>
+      <div style="text-align:center;">
+        <div style="font-size:2.5rem;">📄</div>
+        <p style="font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-mid); margin-top:0.4rem;">Papel orgánico</p>
+      </div>
+      <div style="color:var(--gold); font-size:1.5rem;">→</div>
+      <div style="text-align:center;">
+        <div style="font-size:2.5rem;">♻️</div>
+        <p style="font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-mid); margin-top:0.4rem;">Cero residuos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRECAUCIONES
+     ============================================================ -->
+<section class="precautions">
+  <!-- EDITAR: Título de precauciones -->
+  <h2 class="precautions-title reveal">Precau&shy;ciones <em>&amp; Uso</em></h2>
+  <!-- EDITAR: Lista de precauciones (cada <li> es un ítem) -->
+  <ul class="precaution-list reveal">
+    <li>Uso externo únicamente. No ingerir.</li>
+    <li>Evitar el contacto directo con los ojos.</li>
+    <li>Suspender su uso si presenta irritación o enrojecimiento.</li>
+    <li>Conservar en lugar fresco, seco y oscuro.</li>
+    <li>No apliques sobre lesiones abiertas.</li>
+    <li>Consulta con un dermatólogo si los síntomas persisten.</li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     PIE DE PÁGINA (FOOTER)
+     ============================================================ -->
+<footer>
+  <div class="footer-brand">
+    <!-- EDITAR: Nombre de la marca y slogan en el footer -->
+    <span class="brand-name">Mantalgo</span>
+    <span class="brand-sub">Innovación Natural</span>
+    <!-- EDITAR: Descripción corta del producto en el footer -->
+    <p>Talco orgánico a base de almidón de semilla de mango inmaduro. Formulado con ingredientes de origen natural para el cuidado dermatológico consciente.</p>
+  </div>
+
+  <div class="footer-center">
+    <div class="footer-seal">
+      <span class="seal-icon">🌿</span>
+      <span>Org.</span>
+      <span>Natural</span>
+    </div>
+  </div>
+
+  <div class="footer-right">
+    <!-- EDITAR: Nombres de los autores -->
+    <strong>Autores</strong>
+    <p>Samuel Veléz Botero<br>
+    María Alejandra Sarmiento Pérez<br>
+    Melany Isabella Zapata Cardona</p>
+    <!-- EDITAR: Institución -->
+    <strong>Institución</strong>
+    <p>Universidad Nacional de Colombia<br>Sede Manizales<br>Departamento de Ingeniería Química</p>
+    <!-- EDITAR: Nombre del docente -->
+    <strong>Docente</strong>
+    <p>Andrés Felipe Rojas González</p>
+  </div>
+</footer>
+
+<!-- EDITAR: Texto del pie de copyright -->
+<div class="footer-bottom">
+  © 2026 MANTALGO — Universidad Nacional de Colombia Sede Manizales · Todos los derechos reservados
+</div>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => { entry.target.classList.add('visible'); }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
